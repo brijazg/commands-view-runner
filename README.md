@@ -9,13 +9,15 @@
 - Blue/dark interface
 - Local-only tracking: notes are currently kept in app memory and are not synced to a server
 
-## Build a free Android debug APK
-The GitHub Actions workflow builds the debug APK on every push to `main`, and can also be started manually.
+## Android debug APK with Codemagic
+A Codemagic pipeline is configured in `codemagic.yaml`.
 
-1. Open [GitHub Actions](https://github.com/brijazg/commands-view-runner/actions).
-2. Select **Android debug APK**.
-3. Open the latest successful run.
-4. Download the `commands-view-runner-debug-apk` artifact.
+1. Open [Codemagic](https://codemagic.io/apps) and sign in.
+2. Add the GitHub repository `brijazg/commands-view-runner`.
+3. Select the `android-debug` workflow.
+4. Start a build and download the APK from the build artifacts when it succeeds.
+
+GitHub Actions is not the active build route because the connected GitHub account currently reports a billing lock that prevents jobs from starting.
 
 The APK is a **debug/test build**, not a signed Google Play release. A separate release-signing setup and store checks are required before Play Store publication.
 
