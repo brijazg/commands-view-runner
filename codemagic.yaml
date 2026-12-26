@@ -1,0 +1,28 @@
+workflows:
+  android-debug:
+    name: Commands View Runner - Android debug APK
+    max_build_duration: 60
+    instance_type: linux_x2
+    environment:
+      java: 17
+    scripts:
+      - name: Verify Java
+        script: |
+          java -version
+      - name: Install Gradle 8.9 if missing
+        script: |
+          if ! command -v gradle >/dev/null 2>&1; then
+            curl -L https://services.gradle.org/distributions/gradle-8.9-bin.zip -o /tmp/gradle.zip
+            unzip -q /tmp/gradle.zip -d /tmp
+            export PATH="/tmp/gradle-8.9/bin:$PATH"
+            echo 'export PATH="/tmp/gradle-8.9/bin:$PATH"' >> "$CM_ENV"
+          fi
+          gradle --version
+      - name: Build debug APK
+        script: |
+          gradle --no-daemon --stacktrace assembleDebug
+      - name: Verify APK
+        script: |
+          test -s app/build/outputs/apk/debug/app-debug.apk
+    artifacts:
+      - app/build/outputs/apk/debug/*.apk
